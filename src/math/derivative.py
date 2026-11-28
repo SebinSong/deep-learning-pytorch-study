@@ -1,28 +1,25 @@
 import numpy as np
 import matplotlib.pyplot as plt
 import sympy as sym
-import sympy.plotting.plot as symplot
+
+symplot = sym.plot
 
 x = sym.symbols('x')
+fx = 2 * x**2
+df = sym.diff(fx, x)
 
-fx = 2*x**2
-gx = 4*x**3 - 3*x**4
+# symplot(fx, (x, -4, 4), title='The function')
+# plt.show()
 
-df = sym.diff(fx)
-dg = sym.diff(gx)
+# Create a symbolic function for ReLU
+def _():
+  relu = sym.Max(0, x)
+  sigmoid = 1 / (1 + sym.exp(-x))
 
-manual = df*gx + fx*dg
-thewrongway = df*dg
+  p = symplot(relu, (x, -4 , 4), label='ReLU', show=False, line_color='blue')
+  p.extend( symplot(sigmoid, (x, -4, 4), label='Sigmoid', show=False, line_color='red') )
+  p.legend = True
+  p.title = 'Various DL functions'
+  p.show()
 
-viasympy = sym.diff(fx*gx)
-
-print('The functions:')
-print(manual)
-print(viasympy)
-print('The wrong way:')
-print(thewrongway)
-
-# Chain rule
-hx = (x**2 + 4*x**3)**5
-print('derivative of hx:')
-print(sym.diff(hx))
+_()
